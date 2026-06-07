@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="manba9178 的个人电子名片，记录算法、代码与游戏兴趣。"
+    >
+    <meta name="theme-color" content="#f5f5f7">
+    <title>manba9178 | 个人电子名片</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+      (() => {
+        const savedTheme = localStorage.getItem("card-theme");
+        const theme =
+          savedTheme ||
+          (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>manba9178</span>
+      </a>
+
+      <div class="theme-picker" aria-label="主题切换">
+        <span class="theme-label">主题</span>
+        <div class="theme-options" role="group" aria-label="选择页面主题">
+          <button class="theme-button" type="button" data-set-theme="light" aria-label="明亮主题">
+            <span class="theme-dot theme-dot-light" aria-hidden="true"></span>
+            <span>明亮</span>
+          </button>
+          <button class="theme-button" type="button" data-set-theme="dark" aria-label="深色主题">
+            <span class="theme-dot theme-dot-dark" aria-hidden="true"></span>
+            <span>深色</span>
+          </button>
+          <button class="theme-button" type="button" data-set-theme="vangogh" aria-label="梵高主题">
+            <span class="theme-dot theme-dot-vangogh" aria-hidden="true"></span>
+            <span>梵高</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="home">
+      <article class="profile-card">
+        <section class="profile-copy" aria-labelledby="profile-name">
+          <p class="eyebrow">HELLO, WORLD.</p>
+          <h1 id="profile-name">我是 <span>manba9178</span></h1>
+          <p class="role">在校大学生 · 算法爱好者</p>
+          <p class="bio">
+            目前正在参加 XCPC 暑假前集训。对算法感兴趣，喜欢写代码，也喜欢在一局又一局的肉鸽游戏里寻找最优解。
+          </p>
+
+          <div class="actions">
+            <a class="primary-button" href="mailto:3531997230@qq.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm8 7 8-5H4l8 5Zm0 2.3L4 9.4V17h16V9.4l-8 4.9Z"/>
+              </svg>
+              给我发邮件
+            </a>
+            <button class="secondary-button" id="copy-email" type="button" data-email="3531997230@qq.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 7V3h13v13h-4v5H3V7h5Zm2 0h7v7h2V5h-9v2Zm5 2H5v10h10V9Z"/>
+              </svg>
+              <span>复制邮箱</span>
+            </button>
+          </div>
+        </section>
+
+        <figure class="portrait-wrap">
+          <div class="portrait-frame">
+            <img
+              src="assets/avatar.jpeg"
+              alt="梵高自画像风格的奶龙头像"
+              width="1365"
+              height="1365"
+            >
+          </div>
+          <figcaption>Stay curious. Keep coding.</figcaption>
+        </figure>
+      </article>
+
+      <section class="interests" aria-labelledby="interests-title">
+        <div class="section-heading">
+          <p class="eyebrow">CURRENTLY INTO</p>
+          <h2 id="interests-title">兴趣坐标</h2>
+        </div>
+
+        <div class="interest-grid">
+          <article class="interest-card featured">
+            <span class="interest-icon" aria-hidden="true">01</span>
+            <h3>算法竞赛</h3>
+            <p>XCPC 集训中，享受从思路到 AC 的完整过程。</p>
+          </article>
+          <article class="interest-card">
+            <span class="interest-icon" aria-hidden="true">02</span>
+            <h3>写代码</h3>
+            <p>把问题拆开，再用清晰的代码把它们重新组合。</p>
+          </article>
+          <article class="interest-card">
+            <span class="interest-icon" aria-hidden="true">03</span>
+            <h3>肉鸽游戏</h3>
+            <p>杀戮、细胞、苍翼，每一局都是新的策略实验。</p>
+          </article>
+          <article class="interest-card">
+            <span class="interest-icon" aria-hidden="true">04</span>
+            <h3>手游</h3>
+            <p>偶尔来一局王者，在竞技里保持专注与配合。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Designed &amp; coded by manba9178</p>
+      <a href="mailto:3531997230@qq.com">3531997230@qq.com</a>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">邮箱已复制</div>
+    <script src="script.js"></script>
+  </body>
+</html>
